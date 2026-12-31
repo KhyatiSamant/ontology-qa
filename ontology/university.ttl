@@ -1,0 +1,262 @@
+@prefix uni: <http://example.org/university#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+uni:UniversityOntology a owl:Ontology ;
+    rdfs:label "University Courses and Prerequisites Ontology" ;
+    rdfs:comment "Structured facts about courses, prerequisites, departments, instructors, programmes, and semesters." .
+
+# --- Classes ---
+
+uni:Course a owl:Class ;
+    rdfs:label "Course" .
+
+uni:Department a owl:Class ;
+    rdfs:label "Department" .
+
+uni:Instructor a owl:Class ;
+    rdfs:label "Instructor" .
+
+uni:Programme a owl:Class ;
+    rdfs:label "Programme" .
+
+uni:Semester a owl:Class ;
+    rdfs:label "Semester" .
+
+# --- Object Properties ---
+
+uni:prerequisiteOf a owl:ObjectProperty ;
+    rdfs:label "prerequisite of" ;
+    rdfs:domain uni:Course ;
+    rdfs:range uni:Course .
+
+uni:offeredBy a owl:ObjectProperty ;
+    rdfs:label "offered by" ;
+    rdfs:domain uni:Course ;
+    rdfs:range uni:Department .
+
+uni:taughtBy a owl:ObjectProperty ;
+    rdfs:label "taught by" ;
+    rdfs:domain uni:Course ;
+    rdfs:range uni:Instructor .
+
+uni:partOfProgramme a owl:ObjectProperty ;
+    rdfs:label "part of programme" ;
+    rdfs:domain uni:Course ;
+    rdfs:range uni:Programme .
+
+uni:offeredIn a owl:ObjectProperty ;
+    rdfs:label "offered in" ;
+    rdfs:domain uni:Course ;
+    rdfs:range uni:Semester .
+
+# --- Datatype Properties ---
+
+uni:credits a owl:DatatypeProperty ;
+    rdfs:label "credits" ;
+    rdfs:domain uni:Course ;
+    rdfs:range xsd:integer .
+
+uni:courseCode a owl:DatatypeProperty ;
+    rdfs:label "course code" ;
+    rdfs:domain uni:Course ;
+    rdfs:range xsd:string .
+
+# --- Semesters (2) ---
+
+uni:Fall a owl:NamedIndividual , uni:Semester ;
+    rdfs:label "Fall" .
+
+uni:Spring a owl:NamedIndividual , uni:Semester ;
+    rdfs:label "Spring" .
+
+# --- Departments (4) ---
+
+uni:DeptCS a owl:NamedIndividual , uni:Department ;
+    rdfs:label "Computer Science" .
+
+uni:DeptMath a owl:NamedIndividual , uni:Department ;
+    rdfs:label "Mathematics" .
+
+uni:DeptStat a owl:NamedIndividual , uni:Department ;
+    rdfs:label "Statistics" .
+
+uni:DeptPhil a owl:NamedIndividual , uni:Department ;
+    rdfs:label "Philosophy" .
+
+# --- Programmes (2) ---
+
+uni:BScCS a owl:NamedIndividual , uni:Programme ;
+    rdfs:label "BSc Computer Science" .
+
+uni:MScAI a owl:NamedIndividual , uni:Programme ;
+    rdfs:label "MSc Artificial Intelligence" .
+
+# --- Instructors (6) ---
+
+uni:InstAda a owl:NamedIndividual , uni:Instructor ;
+    rdfs:label "Dr. Ada Lovelace" .
+
+uni:InstAlan a owl:NamedIndividual , uni:Instructor ;
+    rdfs:label "Dr. Alan Turing" .
+
+uni:InstGrace a owl:NamedIndividual , uni:Instructor ;
+    rdfs:label "Dr. Grace Hopper" .
+
+uni:InstEmmy a owl:NamedIndividual , uni:Instructor ;
+    rdfs:label "Dr. Emmy Noether" .
+
+uni:InstDavid a owl:NamedIndividual , uni:Instructor ;
+    rdfs:label "Dr. David Blackwell" .
+
+uni:InstMartha a owl:NamedIndividual , uni:Instructor ;
+    rdfs:label "Dr. Martha Nussbaum" .
+
+# --- Courses (15) ---
+
+uni:CS101 a owl:NamedIndividual , uni:Course ;
+    uni:courseCode "CS101" ;
+    rdfs:label "Introduction to Programming" ;
+    uni:credits 4 ;
+    uni:offeredBy uni:DeptCS ;
+    uni:taughtBy uni:InstAda ;
+    uni:partOfProgramme uni:BScCS ;
+    uni:offeredIn uni:Fall , uni:Spring ;
+    uni:prerequisiteOf uni:CS201 , uni:CS202 .
+
+uni:CS201 a owl:NamedIndividual , uni:Course ;
+    uni:courseCode "CS201" ;
+    rdfs:label "Data Structures and Algorithms" ;
+    uni:credits 4 ;
+    uni:offeredBy uni:DeptCS ;
+    uni:taughtBy uni:InstAlan ;
+    uni:partOfProgramme uni:BScCS ;
+    uni:offeredIn uni:Spring ;
+    uni:prerequisiteOf uni:CS301 , uni:CS310 .
+
+uni:CS202 a owl:NamedIndividual , uni:Course ;
+    uni:courseCode "CS202" ;
+    rdfs:label "Computer Systems" ;
+    uni:credits 4 ;
+    uni:offeredBy uni:DeptCS ;
+    uni:taughtBy uni:InstGrace ;
+    uni:partOfProgramme uni:BScCS ;
+    uni:offeredIn uni:Fall ;
+    uni:prerequisiteOf uni:CS302 .
+
+uni:CS301 a owl:NamedIndividual , uni:Course ;
+    uni:courseCode "CS301" ;
+    rdfs:label "Database Systems" ;
+    uni:credits 3 ;
+    uni:offeredBy uni:DeptCS ;
+    uni:taughtBy uni:InstGrace ;
+    uni:partOfProgramme uni:BScCS ;
+    uni:offeredIn uni:Fall ;
+    uni:prerequisiteOf uni:CS405 .
+
+uni:CS302 a owl:NamedIndividual , uni:Course ;
+    uni:courseCode "CS302" ;
+    rdfs:label "Operating Systems" ;
+    uni:credits 4 ;
+    uni:offeredBy uni:DeptCS ;
+    uni:taughtBy uni:InstGrace ;
+    uni:partOfProgramme uni:BScCS ;
+    uni:offeredIn uni:Spring ;
+    uni:prerequisiteOf uni:CS405 .
+
+uni:CS310 a owl:NamedIndividual , uni:Course ;
+    uni:courseCode "CS310" ;
+    rdfs:label "Artificial Intelligence Foundations" ;
+    uni:credits 3 ;
+    uni:offeredBy uni:DeptCS ;
+    uni:taughtBy uni:InstAlan ;
+    uni:partOfProgramme uni:BScCS , uni:MScAI ;
+    uni:offeredIn uni:Fall ;
+    uni:prerequisiteOf uni:CS410 , uni:CS420 .
+
+uni:CS405 a owl:NamedIndividual , uni:Course ;
+    uni:courseCode "CS405" ;
+    rdfs:label "Distributed Data Engineering" ;
+    uni:credits 3 ;
+    uni:offeredBy uni:DeptCS ;
+    uni:taughtBy uni:InstAda ;
+    uni:partOfProgramme uni:BScCS , uni:MScAI ;
+    uni:offeredIn uni:Spring .
+
+uni:CS410 a owl:NamedIndividual , uni:Course ;
+    uni:courseCode "CS410" ;
+    rdfs:label "Machine Learning" ;
+    uni:credits 4 ;
+    uni:offeredBy uni:DeptCS ;
+    uni:taughtBy uni:InstAlan ;
+    uni:partOfProgramme uni:MScAI ;
+    uni:offeredIn uni:Spring ;
+    uni:prerequisiteOf uni:CS415 .
+
+uni:CS415 a owl:NamedIndividual , uni:Course ;
+    uni:courseCode "CS415" ;
+    rdfs:label "Deep Learning" ;
+    uni:credits 4 ;
+    uni:offeredBy uni:DeptCS ;
+    uni:taughtBy uni:InstAda ;
+    uni:partOfProgramme uni:MScAI ;
+    uni:offeredIn uni:Fall .
+
+uni:CS420 a owl:NamedIndividual , uni:Course ;
+    uni:courseCode "CS420" ;
+    rdfs:label "Natural Language Processing" ;
+    uni:credits 3 ;
+    uni:offeredBy uni:DeptCS ;
+    uni:taughtBy uni:InstAlan ;
+    uni:partOfProgramme uni:MScAI ;
+    uni:offeredIn uni:Spring .
+
+uni:MATH101 a owl:NamedIndividual , uni:Course ;
+    uni:courseCode "MATH101" ;
+    rdfs:label "Calculus and Discrete Mathematics" ;
+    uni:credits 4 ;
+    uni:offeredBy uni:DeptMath ;
+    uni:taughtBy uni:InstEmmy ;
+    uni:partOfProgramme uni:BScCS ;
+    uni:offeredIn uni:Fall ;
+    uni:prerequisiteOf uni:MATH201 , uni:STAT201 .
+
+uni:MATH201 a owl:NamedIndividual , uni:Course ;
+    uni:courseCode "MATH201" ;
+    rdfs:label "Linear Algebra" ;
+    uni:credits 4 ;
+    uni:offeredBy uni:DeptMath ;
+    uni:taughtBy uni:InstEmmy ;
+    uni:partOfProgramme uni:BScCS , uni:MScAI ;
+    uni:offeredIn uni:Spring ;
+    uni:prerequisiteOf uni:CS410 .
+
+uni:STAT201 a owl:NamedIndividual , uni:Course ;
+    uni:courseCode "STAT201" ;
+    rdfs:label "Probability and Statistical Inference" ;
+    uni:credits 3 ;
+    uni:offeredBy uni:DeptStat ;
+    uni:taughtBy uni:InstDavid ;
+    uni:partOfProgramme uni:BScCS , uni:MScAI ;
+    uni:offeredIn uni:Fall ;
+    uni:prerequisiteOf uni:CS410 , uni:STAT301 .
+
+uni:STAT301 a owl:NamedIndividual , uni:Course ;
+    uni:courseCode "STAT301" ;
+    rdfs:label "Bayesian Modeling" ;
+    uni:credits 3 ;
+    uni:offeredBy uni:DeptStat ;
+    uni:taughtBy uni:InstDavid ;
+    uni:partOfProgramme uni:MScAI ;
+    uni:offeredIn uni:Spring .
+
+uni:PHIL210 a owl:NamedIndividual , uni:Course ;
+    uni:courseCode "PHIL210" ;
+    rdfs:label "AI Ethics and Society" ;
+    uni:credits 3 ;
+    uni:offeredBy uni:DeptPhil ;
+    uni:taughtBy uni:InstMartha ;
+    uni:partOfProgramme uni:BScCS , uni:MScAI ;
+    uni:offeredIn uni:Fall .

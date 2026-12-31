@@ -1,0 +1,67 @@
+@prefix uni: <http://example.org/university#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+uni:CourseShape a sh:NodeShape ;
+    sh:targetClass uni:Course ;
+    sh:property [
+        sh:path uni:courseCode ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Every Course must have exactly one string uni:courseCode." ;
+    ] ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Every Course must have an rdfs:label." ;
+    ] ;
+    sh:property [
+        sh:path uni:credits ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 12 ;
+        sh:message "Every Course must have exactly one integer uni:credits between 1 and 12." ;
+    ] ;
+    sh:property [
+        sh:path uni:offeredBy ;
+        sh:minCount 1 ;
+        sh:class uni:Department ;
+        sh:message "Every Course must be offeredBy at least one uni:Department." ;
+    ] ;
+    sh:property [
+        sh:path uni:taughtBy ;
+        sh:minCount 1 ;
+        sh:class uni:Instructor ;
+        sh:message "Every Course must be taughtBy at least one uni:Instructor." ;
+    ] ;
+    sh:property [
+        sh:path uni:partOfProgramme ;
+        sh:minCount 1 ;
+        sh:class uni:Programme ;
+        sh:message "Every Course must be partOfProgramme at least one uni:Programme." ;
+    ] ;
+    sh:property [
+        sh:path uni:offeredIn ;
+        sh:minCount 1 ;
+        sh:class uni:Semester ;
+        sh:message "Every Course must be offeredIn at least one uni:Semester." ;
+    ] ;
+    sh:property [
+        sh:path uni:prerequisiteOf ;
+        sh:class uni:Course ;
+        sh:message "Every target of uni:prerequisiteOf must be a uni:Course." ;
+    ] .
+
+uni:InstructorShape a sh:NodeShape ;
+    sh:targetClass uni:Instructor ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Every Instructor must have an rdfs:label." ;
+    ] .
